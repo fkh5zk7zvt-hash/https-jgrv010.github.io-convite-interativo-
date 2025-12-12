@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Convite Especial</title>
+<style>
+  :root{
+    --bg:#050405;
+    --accent:#ff5f97;
+    --pink:#ff72a6;
+    --white:#ffffff;
+  }
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(180deg, #040405 0%, #0b0b0d 100%);
+    color:var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    box-sizing:border-box;
+  }
+
+  .container{
+    width:100%;
+    max-width:720px;
+    background: rgba(255,255,255,0.02);
+    border-radius:16px;
+    padding:28px;
+    text-align:center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .top-phrase{
+    color:var(--white);
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:18px;
+    text-shadow:0 6px 20px rgba(0,0,0,0.6);
+  }
+
+  .title{
+    font-size:28px;
+    font-weight:800;
+    margin:0 0 18px 0;
+    color:var(--white);
+  }
+
+  .stage{
+    height:160px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+
+  .btn{
+    padding:12px 28px;
+    border-radius:999px;
+    border:none;
+    font-weight:800;
+    font-size:16px;
+    cursor:pointer;
+    margin:0 12px;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+
+  .btn:active{ transform: translateY(2px) scale(.995); }
+
+  .btn-sim{
+    background: linear-gradient(135deg, #ff8fb6, #ff5f97);
+    color:var(--white);
+    box-shadow: 0 8px 18px rgba(255,95,151,0.12);
+  }
+
+  .btn-nao{
+    background: rgba(255,255,255,0.06);
+    color: #ffd3e6;
+    border: 1px solid rgba(255,255,255,0.06);
+    position:relative;
+  }
+
+  /* Convite revelado */
+  .reveal{
+    display:none;
+    margin-top:18px;
+    border-radius:12px;
+    padding:18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    color:var(--white);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+  }
+  .reveal.show{ display:block; animation: fadeIn .45s ease both; }
+  @keyframes fadeIn{ from{ opacity:0; transform: translateY(8px);} to{ opacity:1; transform:none;} }
+
+  .info-row{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:8px; }
+  .info-item{ background: rgba(255,255,255,0.03); padding:10px 14px; border-radius:10px; }
+
+  .msg-final{ margin-top:14px; font-weight:700; font-size:16px; color:var(--white); }
+
+  /* Container de corações (sobreposicao) */
+  .hearts {
+    pointer-events:none;
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+  }
+  .heart {
+    position:absolute;
+    font-size:20px;
+    opacity:0.95;
+    transform-origin:center;
+    will-change: transform, opacity;
+    /* animation é setada via style inline para variar duração e atraso */
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(0.9); opacity:0.95; }
+    20% { transform: translateY(-30px) scale(1.05); opacity:0.95; }
+    100% { transform: translateY(-520px) scale(1.1); opacity:0; }
+  }
+
+  /* Play music button (aparece se autoplay for bloqueado) */
+  #playFallback {
+    display:none;
+    margin-top:12px;
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.12);
+    color:var(--white);
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+  }
+
+  /* responsivo */
+  @media (max-width:520px){
+    .title{ font-size:22px; }
+    .stage{ height:140px; gap:8px; }
+    .btn{ padding:10px 18px; font-size:15px; margin:0 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="root">
+  <div class="hearts" id="heartsContainer" aria-hidden="true"></div>
+
+  <div class="top-phrase">preparada para a melhor noite da sua vida?</div>
+
+  <h1 class="title">Convite Especial</h1>
+
+  <div class="stage" id="stage" aria-hidden="false">
+    <button class="btn btn-sim" id="simBtn">SIM</button>
+    <button class="btn btn-nao" id="naoBtn">NÃO</button>
+  </div>
+
+  <button id="playFallback">Tocar música</button>
+
+  <div class="reveal" id="reveal">
+    <div style="font-weight:800; margin-bottom:10px;">Detalhes do convite</div>
+    <div class="info-row" role="list">
+      <div class="info-item" role="listitem"><strong>Local:</strong> Pizza Nostra</div>
+      <div class="info-item" role="listitem"><strong>Data:</strong> 19/12/2025</div>
+      <div class="info-item" role="listitem"><strong>Horário:</strong> 19h</div>
+    </div>
+    <p class="msg-final">Eu sou o homem mais feliz do mundo ao seu lado. Eu te amo muito!</p>
+  </div>
+</div>
+
+<!-- Áudio (Perfect - Ed Sheeran) -->
+<audio id="musica" loop preload="auto">
+  <source src="https://www.mfiles.co.uk/mp3-downloads/ed-sheeran-perfect.mp3" type="audio/mpeg">
+  Seu navegador não suporta áudio.
+</audio>
+
+<script>
+(function(){
+  const simBtn = document.getElementById('simBtn');
+  const naoBtn = document.getElementById('naoBtn');
+  const reveal = document.getElementById('reveal');
+  const musica = document.getElementById('musica');
+  const heartsContainer = document.getElementById('heartsContainer');
+  const playFallback = document.getElementById('playFallback');
+
+  let heartsInterval = null;
+
+  // Função para tentar tocar a música e lidar com bloqueios
+  function tryPlayMusic() {
+    const p = musica.play();
+    if (p !== undefined) {
+      p.then(()=> {
+        // tocando normalmente
+        playFallback.style.display = 'none';
+      }).catch((err)=>{
+        // autoplay bloqueado -> mostra botão para o usuário
+        playFallback.style.display = 'inline-block';
+      });
+    }
+  }
+
+  // Criar um coração que sobe e some
+  function spawnHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerText = '💗';
+    const size = 14 + Math.random() * 18; // 14 to 32px
+    heart.style.fontSize = size + 'px';
+
+    const left = Math.random() * 100; // percent
+    heart.style.left = left + '%';
+
+    // random rotation
+    heart.style.transform = 'translateY(0) rotate(' + (Math.random()*40 - 20) + 'deg)';
+
+    const duration = (4 + Math.random()*4).toFixed(2) + 's'; // 4-8s
+    heart.style.animation = `floatUp ${duration} linear forwards`;
+
+    // slight horizontal drift via CSS animation not defined: use transform in keyframes only vertical, so add translateX via inline transition
+    // random horizontal offset using translateX in animation via keyframes not done, so we use small initial translateX
+    heart.style.opacity = '0.98';
+
+    heartsContainer.appendChild(heart);
+
+    // cleanup after animation
+    setTimeout(()=> {
+      heart.remove();
+    }, (parseFloat(duration) + 0.2) * 1000);
+  }
+
+  // start heart rain (spawn multiple hearts over time)
+  function startHearts() {
+    if (heartsInterval) return;
+    // spawn a heart immediately and then at interval
+    spawnHeart();
+    heartsInterval = setInterval(()=> {
+      // spawn 1-3 hearts at each tick
+      const count = 1 + Math.floor(Math.random()*3);
+      for (let i=0;i<count;i++) spawnHeart();
+    }, 450);
+  }
+
+  function stopHearts() {
+    if (!heartsInterval) return;
+    clearInterval(heartsInterval);
+    heartsInterval = null;
+  }
+
+  // SIM click: revelar convite, iniciar corações e tocar música
+  simBtn.addEventListener('click', ()=> {
+    reveal.classList.add('show');
+    startHearts();
+    tryPlayMusic();
+
+    // esconder botões para deixar apenas o convite (mantém a experiência limpa)
+    simBtn.style.display = 'none';
+    naoBtn.style.display = 'none';
+  });
+
+  // Botão de fallback para tocar música caso autoplay seja bloqueado
+  playFallback.addEventListener('click', ()=> {
+    musica.play().then(()=> {
+      playFallback.style.display = 'none';
+    }).catch(()=> {
+      // se ainda falhar, apenas deixe o botão para tentar novamente
+      alert('Toque permitido pelo navegador necessário. Toque novamente na tela.');
+    });
+  });
+
+  // Fazer o botão "NÃO" fugir — tanto em mouseover quanto em toque
+  function evade(button) {
+    const parentRect = button.parentElement.getBoundingClientRect();
+    const btnRect = button.getBoundingClientRect();
+
+    // calcular area livre dentro do stage (parent)
+    const padding = 8;
+    const maxX = Math.max(0, parentRect.width - btnRect.width - padding*2);
+    const maxY = Math.max(0, parentRect.height - btnRect.height - padding*2);
+
+    const x = Math.floor(Math.random() * (maxX + 1)) + padding;
+    const y = Math.floor(Math.random() * (maxY + 1)) + padding;
+
+    button.style.position = 'absolute';
+    button.style.left = x + 'px';
+    button.style.top = y + 'px';
+  }
+
+  // Evade also on touchstart (mobile)
+  naoBtn.addEventListener('mouseover', ()=> evade(naoBtn));
+  naoBtn.addEventListener('touchstart', (e)=> { e.preventDefault(); evade(naoBtn); }, {passive:false});
+  naoBtn.addEventListener('click', ()=> evade(naoBtn));
+
+  // Extra: try a small user gesture resume on first touch anywhere (helps some iOS)
+  window.addEventListener('touchstart', function onceTouch() {
+    if (musica.paused) {
+      // try to resume once
+      musica.play().then(()=> {
+        playFallback.style.display = 'none';
+      }).catch(()=> {
+        // ignore
+      });
+    }
+    window.removeEventListener('touchstart', onceTouch);
+  }, {passive:true});
+
+})();
+</script>
+</body>
+</html>
